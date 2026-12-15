@@ -173,7 +173,7 @@ nav button[aria-current=page] span{display:inline}
 </style>
 <section id="v-month" hidden>
  <div class="card">
-  <div class="mhead"><button id="m-prev" aria-label="Previous month">‹</button><h2 id="m-name"></h2><button id="m-next" aria-label="Next month">›</button></div>
+  <div class="mhead"><button id="m-prev" aria-label="Previous month">‹</button><h2 id="mv-name"></h2><button id="m-next" aria-label="Next month">›</button></div>
   <div class="val" id="m-total" style="margin-top:12px">–</div>
   <div class="mut" id="m-pace"></div>
   <svg id="chart" role="img" aria-label="Spending through the month against budget pace"></svg>
@@ -476,7 +476,7 @@ function drawChart(){
 }
 const chartRO=new ResizeObserver(()=>{if(view==='month')drawChart()});chartRO.observe($('#chart'));
 function renderMonth(){
- $('#m-name').textContent=ymName(curM);
+ $('#mv-name').textContent=ymName(curM);
  const n=dim(curM),off=(new Date(curM+'-01T00:00').getDay()+6)%7,p=plan(curM),b=p.spendT,s=spentIn(curM);
  $('#m-total').textContent=money(s);
  const dl=delta(s,spentIn(shift(curM,-1)),true);$('#m-pace').innerHTML=`spent of ${money(b)} budget`+(dl?' · '+dl:'');

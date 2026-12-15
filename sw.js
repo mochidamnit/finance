@@ -1,5 +1,5 @@
 // Keeps the app working offline. Your data is never stored here: it lives in the app's own on-device storage.
-const CACHE = 'finance-v1';
+const CACHE = 'finance-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
